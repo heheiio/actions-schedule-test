@@ -1,0 +1,27 @@
+name: Minimal schedule test
+
+on:
+  push:
+    paths:
+      - '.github/workflows/schedule-test.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '2 15 4 12 *'
+    - cron: '7 15 4 12 *'
+    - cron: '12 15 4 12 *'
+
+permissions: {}
+
+jobs:
+  timestamp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Print trigger and UTC time
+        env:
+          TRIGGER_EVENT: ${{ github.event_name }}
+          SCHEDULE_EXPRESSION: ${{ github.event.schedule }}
+        run: |
+          printf 'Event: %s\n' "$TRIGGER_EVENT"
+          printf 'Schedule: %s\n' "$SCHEDULE_EXPRESSION"
+          date -u '+UTC: %Y-%m-%dT%H:%M:%SZ'
